@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 rem ============================================================================
-rem Generate a Visual Studio solution from the local MSVC debug preset.
+rem Generate a Visual Studio solution from the MSVC debug preset.
 rem
 rem Usage:
 rem   generate_vs_sln.bat          rem defaults to vs2026
@@ -10,14 +10,12 @@ rem   generate_vs_sln.bat vs2026
 rem   generate_vs_sln.bat vs2022
 rem
 rem Prerequisites:
-rem   - CMakeUserPresets.json in repo root
-rem   - msvc-debug-local preset defined (inherits msvc-debug with local dependency paths)
 rem   - Visual Studio 2026 or 2022 with MSVC x64 toolset installed
 rem ============================================================================
 
 set "SCRIPT_DIR=%~dp0"
 for %%I in ("%SCRIPT_DIR%..") do set "REPO_ROOT=%%~fI"
-set "CMAKE_PRESET=msvc-debug-local"
+set "CMAKE_PRESET=msvc-debug"
 set "REQUESTED_VS=%~1"
 
 if not defined REQUESTED_VS set "REQUESTED_VS=vs2026"
@@ -45,9 +43,9 @@ goto :after_vs_selection
 
 :after_vs_selection
 
-rem ---- Check CMakeUserPresets.json ----
-if not exist "%REPO_ROOT%\CMakeUserPresets.json" (
-    echo [ERROR] CMakeUserPresets.json not found.
+rem ---- Check CMakePresets.json ----
+if not exist "%REPO_ROOT%\CMakePresets.json" (
+    echo [ERROR] CMakePresets.json not found.
     exit /b 1
 )
 

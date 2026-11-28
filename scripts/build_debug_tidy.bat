@@ -14,19 +14,17 @@ rem ============================================================================
 rem Configure, build (Debug + clang-tidy).
 rem
 rem Prerequisites:
-rem   - CMakeUserPresets.json in repo root
-rem   - msvc-debug-tidy-local preset defined (inherits msvc-debug-tidy with local dependency paths)
 rem   - Ninja installed and in PATH
 rem   - Visual Studio 2026 or 2022 with MSVC x64 toolset installed
 rem ============================================================================
 
 set "SCRIPT_DIR=%~dp0"
 set "REPO_ROOT=%SCRIPT_DIR%.."
-set "CMAKE_PRESET=msvc-debug-tidy-local"
+set "CMAKE_PRESET=msvc-debug-tidy"
 
-rem ---- Check CMakeUserPresets.json ----
-if not exist "%REPO_ROOT%\CMakeUserPresets.json" (
-    echo [ERROR] CMakeUserPresets.json not found.
+rem ---- Check CMakePresets.json ----
+if not exist "%REPO_ROOT%\CMakePresets.json" (
+    echo [ERROR] CMakePresets.json not found.
     exit /b 1
 )
 

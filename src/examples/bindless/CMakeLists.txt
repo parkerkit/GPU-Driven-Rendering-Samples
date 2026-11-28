@@ -4,6 +4,7 @@ foreach(example_name IN ITEMS texture buffer)
     add_executable(${target_name} "${example_name}_main.cpp")
     target_link_libraries(${target_name} PRIVATE framework)
     project_setup_target(${target_name})
+    project_set_debug_working_dir(${target_name})
 
     set(vertex_shader "${CMAKE_CURRENT_SOURCE_DIR}/shaders/${example_name}_bindless.vert")
     set(fragment_shader "${CMAKE_CURRENT_SOURCE_DIR}/shaders/${example_name}_bindless.frag")
@@ -18,4 +19,5 @@ foreach(example_name IN ITEMS texture buffer)
         COMMENT "Copying ${target_name} shaders..."
     )
     add_dependencies(${target_name} ${copy_shaders_target_name})
+    project_set_ide_folder(${copy_shaders_target_name} FOLDER "Shaders")
 endforeach()

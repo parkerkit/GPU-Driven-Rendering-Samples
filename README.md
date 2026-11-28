@@ -83,7 +83,7 @@ cd build/msvc-release/bin
 
 将目标名替换为示例表中的其他名称即可。省略 `--target` 可以构建全部目标；调试构建可使用 `msvc-debug` 预设。
 
-Shader 在构建时复制到可执行文件旁的 `shaders/`，程序按**当前工作目录**查找 Shader。通过 IDE 启动时，也需要将工作目录设置为对应的 `bin` 目录。纹理使用 CMake 配置时写入的资产绝对路径，移动仓库后应重新配置并构建。
+Shader 在构建时复制到可执行文件旁的 `shaders/`，程序按**当前工作目录**查找 Shader。通过 IDE 启动时，工作目录应指向对应的 bin 目录，该配置已由 CMake 统一设置（VS_DEBUGGER_WORKING_DIRECTORY），使用 Visual Studio 生成器时无需手动修改。纹理使用 CMake 配置时写入的资产绝对路径，移动仓库后应重新配置并构建。
 
 ## 操作与观察
 

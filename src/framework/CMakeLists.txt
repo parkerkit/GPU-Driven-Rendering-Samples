@@ -59,12 +59,15 @@ add_executable(${exe_name} "test/main.cpp")
 target_link_libraries(${exe_name} PRIVATE ${lib_name})
 
 project_setup_target(${exe_name})
+project_set_debug_working_dir(${exe_name})
 
 file(GLOB_RECURSE SHADER_FILES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/test/shaders/*"
 )
 
-add_custom_target(framework_test_copy_shaders
+set(copy_shaders_name "framework_test_copy_shaders")
+
+add_custom_target(${copy_shaders_name}
     COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
         "${CMAKE_CURRENT_SOURCE_DIR}/test/shaders"
         "$<TARGET_FILE_DIR:${exe_name}>/shaders"
@@ -72,4 +75,5 @@ add_custom_target(framework_test_copy_shaders
     COMMENT "Copying changed shaders..."
 )
 
-add_dependencies(${exe_name} framework_test_copy_shaders)
+add_dependencies(${exe_name} ${copy_shaders_name})
+project_set_ide_folder(${copy_shaders_name} FOLDER "Shaders")
